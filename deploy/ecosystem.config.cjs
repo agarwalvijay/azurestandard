@@ -5,6 +5,8 @@ module.exports = {
     {
       name: "azurestandard",
       script: "server.js",
+      // set by deploy/server-deploy.sh; other apps on the server keep their own
+      interpreter: process.env.APP_NODE || "node",
       cwd: "/home/vagarwal/azurestandard/backend",
       instances: 1,
       exec_mode: "fork",

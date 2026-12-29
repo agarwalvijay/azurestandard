@@ -24,8 +24,7 @@ scp backend/.env                 vagarwal@atsumilabs.com:~/azurestandard/backend
 ```bash
 sudo npm install -g pm2
 cd ~/azurestandard
-pm2 start deploy/ecosystem.config.cjs
-pm2 save
+bash deploy/server-deploy.sh   # installs its own Node 26 via nvm, starts it, saves pm2
 pm2 startup systemd -u vagarwal --hp /home/vagarwal   # prints a sudo command — run it
 curl -s localhost:8080/health   # -> {"ok":true}
 ```
@@ -44,5 +43,5 @@ then `npx cap sync android && (cd android && ./gradlew assembleRelease)` and rei
 
 ## Update / redeploy
 ```bash
-cd ~/azurestandard && git pull && cd backend && npm ci --omit=dev && pm2 restart azurestandard
+cd ~/azurestandard && git pull && cd backend && npm ci --omit=dev && bash ../deploy/server-deploy.sh
 ```
